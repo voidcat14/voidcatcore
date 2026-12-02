@@ -1,0 +1,7 @@
+kits:
+  starter:
+    cooldown-seconds: 86400
+    permission: voidcat.kit.starter
+    items:
+      - 'STONE_SWORD 1'
+      - 'BREAD 16'
