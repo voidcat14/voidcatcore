@@ -1,0 +1,7 @@
+prefix: '&8[&bVoidcat&8] &r'
+no-permission: '&cYou do not have permission.'
+player-only: '&cThis command can only be used in-game.'
+unknown-player: '&cPlayer not found.'
+saved: '&aSaved.'
+deleted: '&aDeleted.'
+not-found: '&cNot found.'
