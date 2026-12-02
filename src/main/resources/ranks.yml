@@ -1,0 +1,11 @@
+ranks:
+  VOIDMASTER: {weight: 100, prefix: '&4[VOIDMASTER] ', icon: '\uE80B'}
+  VOIDKEEPER: {weight: 90, prefix: '&c[VOIDKEEPER] ', icon: '\uE80A'}
+  VOIDBOARD: {weight: 80, prefix: '&5[VOIDBOARD] ', icon: '\uE806'}
+  VOID GUARD: {weight: 70, prefix: '&9[VOID GUARD] ', icon: '\uE805'}
+  VOID ARCHITECT: {weight: 65, prefix: '&3[VOID ARCHITECT] ', icon: '\uE803'}
+  VOID CREATOR: {weight: 60, prefix: '&b[VOID CREATOR] ', icon: '\uE804'}
+  VOIDSTAR: {weight: 50, prefix: '&d[VOIDSTAR] ', icon: '\uE80E'}
+  VOIDPAW: {weight: 40, prefix: '&6[VOIDPAW] ', icon: '\uE80D'}
+  ECLIPSE: {weight: 20, prefix: '&8[ECLIPSE] ', icon: '\uE800'}
+  NEWPAW: {weight: 0, prefix: '&7[NEWPAW] ', icon: '\uE801'}
