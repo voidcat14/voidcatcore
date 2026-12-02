@@ -1,0 +1,15 @@
+settings:
+  homes:
+    default-limit: 2
+    limits:
+      NEWPAW: 2
+      ECLIPSE: 3
+      VOIDPAW: 4
+      VOIDSTAR: 5
+      VOIDMASTER: 50
+  teleport:
+    request-expiry-seconds: 60
+    cancel-on-move: true
+    delay-seconds: 0
+  messages:
+    prefix: '&8[&bVoidcat&8] &r'
