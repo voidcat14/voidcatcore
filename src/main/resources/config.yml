@@ -53,3 +53,9 @@ anticheat:
       minimum-cps: 22
     scaffold:
       enabled: false
+
+# Automatically detect Paper configured for Velocity/BungeeCord forwarding.
+# Install VoidcatProxy on the Velocity proxy to enforce network-wide punishments.
+proxy:
+  auto-detect: true
+  enabled: false
