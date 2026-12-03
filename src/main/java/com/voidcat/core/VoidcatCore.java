@@ -44,7 +44,21 @@ public final class VoidcatCore extends JavaPlugin implements Listener {
             }
         } catch (Exception e) { getLogger().severe("Database startup failed: " + e.getMessage()); getServer().getPluginManager().disablePlugin(this); return; }
         getServer().getPluginManager().registerEvents(this, this);
-        getLogger().info("VoidcatCore enabled. SQLite ready.");
+        getLogger().info(" ");
+        getLogger().info("  __   __      _     _           _    ____");
+        getLogger().info("  \\ \\ / /__  (_) __| | ___ __ _| |_ / ___|___  _ __ ___");
+        getLogger().info("   \\ V / _ \\ | |/ _` |/ __/ _` | __| |   / _ \\| '__/ _ \\");
+        getLogger().info("    | | (_) || | (_| | (_| (_| | |_| |__| (_) | | |  __/");
+        getLogger().info("    |_|\\___/ |_|\\__,_|\\___\\__,_|\\__|\\____\\___/|_|  \\___|");
+        getLogger().info(" ");
+        getLogger().info("  VoidcatCore v" + getDescription().getVersion() + " is starting up!");
+        getLogger().info("  Server: " + Bukkit.getName() + " " + Bukkit.getBukkitVersion());
+        getLogger().info("  Java: " + System.getProperty("java.version"));
+        getLogger().info("  Database: SQLite connected (WAL mode)");
+        getLogger().info("  Status: ENABLED");
+        getLogger().info("  Tip: Use /voidcore help for the command list.");
+        getLogger().info(" ");
+
     }
     @Override public void onDisable() { try { if (db != null && !db.isClosed()) db.close(); } catch (SQLException ignored) {} }
     private void saveResourceIfMissing(String name) { File f = new File(getDataFolder(), name); if (!f.exists()) saveResource(name, false); }
