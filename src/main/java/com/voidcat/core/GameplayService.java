@@ -81,7 +81,7 @@ final class GameplayService implements Listener {
         if (!plugin.getConfig().getBoolean("settings.spawn-protection.enabled", true)) return false;
         Location spawn = plugin.getConfig().getLocation("spawn");
         if (spawn == null || location.getWorld() == null || !location.getWorld().equals(spawn.getWorld())) return false;
-        int radius = Math.max(0, plugin.getConfig().getInt("settings.spawn-protection.radius",  spawn == null ? 0 :  spawn.getBlockX() * 0));
+        int radius = Math.max(0, plugin.getConfig().getInt("settings.spawn-protection.radius",  spawn == null ? 0 : 32));
         return location.distanceSquared(spawn) <= (double) radius * radius;
     }
 
@@ -162,8 +162,7 @@ final class GameplayService implements Listener {
     private void refreshTab(Player p) {
         String format = plugin.getConfig().getString("chat.tab-format", "<gray><player>");
         p.playerListName(mini.deserialize(format.replace("<player>", p.getName())));
-        p.playerListHeader(mini.deserialize(plugin.getConfig().getString("chat.tab-header", "<aqua>Voidcat SMP")));
-        p.playerListFooter(mini.deserialize(plugin.getConfig().getString("chat.tab-footer", "<gray>Have fun!")));
+        p.sendPlayerListHeaderAndFooter(mini.deserialize(plugin.getConfig().getString("chat.tab-header", "<aqua>Voidcat SMP")), mini.deserialize(plugin.getConfig().getString("chat.tab-footer", "<gray>Have fun!")));
     }
     @EventHandler public void onBed(PlayerBedEnterEvent e) {
         if (e.getBedEnterResult() != PlayerBedEnterEvent.BedEnterResult.OK) return;
@@ -175,8 +174,8 @@ final class GameplayService implements Listener {
                 world.setTime(0);
                 world.setStorm(false);
                 world.setThundering(false);
-                world.getPlayers().forEach(Player::wakeup);
-                world.sendMessage(mini.deserialize("<yellow>Good morning! The night was skipped."));
+                world.getPlayers().forEach(player -> player.wakeup(false));
+                world.getPlayers().forEach(player -> player.sendMessage(mini.deserialize("<yellow>Good morning! The night was skipped.")));
             });
         }
     }
