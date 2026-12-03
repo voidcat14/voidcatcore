@@ -5,6 +5,10 @@ api-version: '26.3'
 author: Voidcat
 description: Lightweight modular core for Voidcat SMP
 commands:
+  vac:
+    description: Void Anti Cheat administration and alerts
+    usage: '/vac [help|checks|info|alerts|verbose|reload]'
+    permission: vac.admin
   voidcore:
     description: Show VoidcatCore help and information
     usage: "/voidcore [help|version]"
@@ -74,3 +78,9 @@ permissions:
     default: op
   voidcat.kit.starter:
     default: true
+  vac.admin:
+    default: op
+  vac.alerts:
+    default: op
+  vac.bypass:
+    default: false
