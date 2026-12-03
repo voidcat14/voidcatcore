@@ -22,10 +22,11 @@ final class FeatureService implements Listener {
     private final JavaPlugin plugin;
     private final Connection db;
     private final YamlConfiguration kits;
+    private final boolean proxyMode;
     private final Set<UUID> muted = ConcurrentHashMap.newKeySet();
 
-    FeatureService(JavaPlugin plugin, Connection db, YamlConfiguration kits) throws SQLException {
-        this.plugin=plugin; this.db=db; this.kits=kits;
+    FeatureService(JavaPlugin plugin, Connection db, YamlConfiguration kits, boolean proxyMode) throws SQLException {
+        this.plugin=plugin; this.db=db; this.kits=kits; this.proxyMode=proxyMode;
         try (Statement s=db.createStatement()) {
             s.executeUpdate("CREATE TABLE IF NOT EXISTS economy(uuid TEXT PRIMARY KEY,balance_cents INTEGER NOT NULL DEFAULT 0)");
             s.executeUpdate("CREATE TABLE IF NOT EXISTS kit_cooldowns(uuid TEXT NOT NULL,kit TEXT NOT NULL,ready_at INTEGER NOT NULL,PRIMARY KEY(uuid,kit))");
@@ -78,6 +79,7 @@ final class FeatureService implements Listener {
                 p.sendMessage("Kit claimed.");return true;
             }
             case "mute" -> {
+                if (proxyMode) { s.sendMessage("Velocity proxy backend detected. Use /vcmute on the Velocity proxy for network-wide moderation."); return true; }
                 if(!s.hasPermission("voidcat.admin.moderation")){s.sendMessage("No permission.");return true;}
                 if(a.length<3){s.sendMessage("Usage: /mute <online-player> <10m|2h|1d|perm> <reason>");return true;}
                 Player p=Bukkit.getPlayerExact(a[0]);if(p==null){s.sendMessage("Player must be online.");return true;}
@@ -88,6 +90,7 @@ final class FeatureService implements Listener {
                 muted.add(p.getUniqueId());p.sendMessage("You are muted: "+reason);s.sendMessage("Muted "+p.getName()+".");return true;
             }
             case "unmute" -> {
+                if (proxyMode) { s.sendMessage("Velocity proxy backend detected. Use /vcunmute on the Velocity proxy for network-wide moderation."); return true; }
                 if(!s.hasPermission("voidcat.admin.moderation")){s.sendMessage("No permission.");return true;}
                 if(a.length!=1){s.sendMessage("Usage: /unmute <online-player>");return true;}
                 Player p=Bukkit.getPlayerExact(a[0]);if(p==null){s.sendMessage("Player must be online.");return true;}
@@ -101,12 +104,14 @@ final class FeatureService implements Listener {
                 p.kickPlayer(a.length>1?String.join(" ",Arrays.copyOfRange(a,1,a.length)):"Kicked by a moderator");s.sendMessage("Kicked "+p.getName()+".");return true;
             }
             case "ban" -> {
+                if (proxyMode) { s.sendMessage("Velocity proxy backend detected. Use /vcban on the Velocity proxy for network-wide moderation."); return true; }
                 if(!s.hasPermission("voidcat.admin.moderation")){s.sendMessage("No permission.");return true;}
                 if(a.length<1){s.sendMessage("Usage: /ban <player> [reason]");return true;}
                 String reason=a.length>1?String.join(" ",Arrays.copyOfRange(a,1,a.length)):"Banned by a moderator";
                 Bukkit.getBanList(BanList.Type.NAME).addBan(a[0],reason,null,s.getName());Player p=Bukkit.getPlayerExact(a[0]);if(p!=null)p.kickPlayer("Banned: "+reason);s.sendMessage("Banned "+a[0]+".");return true;
             }
             case "unban" -> {
+                if (proxyMode) { s.sendMessage("Velocity proxy backend detected. Use /vcunban on the Velocity proxy for network-wide moderation."); return true; }
                 if(!s.hasPermission("voidcat.admin.moderation")){s.sendMessage("No permission.");return true;}
                 if(a.length!=1){s.sendMessage("Usage: /unban <player>");return true;}
                 Bukkit.getBanList(BanList.Type.NAME).pardon(a[0]);s.sendMessage("Unbanned "+a[0]+".");return true;
