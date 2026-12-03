@@ -6,6 +6,7 @@ import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.connection.PreLoginEvent;
 import com.velocitypowered.api.event.player.PlayerChatEvent;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
+import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
 import com.velocitypowered.api.plugin.Plugin;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
@@ -59,17 +60,25 @@ public final class VoidcatProxy {
     }
 
     @Subscribe
+    public void onProxyShutdown(ProxyShutdownEvent event) {
+        try { if (database != null && !database.isClosed()) database.close(); }
+        catch (SQLException exception) { logger.warn("Could not close moderation database cleanly.", exception); }
+    }
+
+    @Subscribe
     public void onPlayerChat(PlayerChatEvent event) {
         if (database == null || !isMuted(event.getPlayer().getUniqueId())) return;
-        event.setResult(PlayerChatEvent.ChatResult.denied());
+        event.setResult(PlayerChatEvent.ChatResult.message(""));
         event.getPlayer().sendMessage(Component.text("You are muted on this network."));
     }
 
     @Subscribe
     public void onPreLogin(PreLoginEvent event) {
         if (database == null) return;
+        UUID playerId = event.getUniqueId();
+        if (playerId == null) return;
         try (PreparedStatement query = database.prepareStatement("SELECT reason FROM bans WHERE uuid=?")) {
-            query.setString(1, event.getUniqueId().toString());
+            query.setString(1, playerId.toString());
             try (ResultSet result = query.executeQuery()) {
                 if (result.next()) {
                     event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
