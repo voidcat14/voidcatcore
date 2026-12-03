@@ -1,0 +1,5 @@
+# VoidcatProxy stores network-wide punishments in this proxy's moderation.db.
+# Install this plugin on the Velocity proxy, not on Paper backend servers.
+moderation:
+  permission: voidcatproxy.moderation
+  database: moderation.db
