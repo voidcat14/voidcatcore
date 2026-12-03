@@ -27,6 +27,7 @@ public final class VoidcatCore extends JavaPlugin implements Listener {
     private YamlConfiguration ranks, messages, kits;
     private FeatureService features;
     private GameplayService gameplay;
+    private AntiCheatService antiCheat;
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -45,7 +46,7 @@ public final class VoidcatCore extends JavaPlugin implements Listener {
                 s.executeUpdate("CREATE TABLE IF NOT EXISTS teleport_requests(target TEXT PRIMARY KEY, requester TEXT NOT NULL, created INTEGER NOT NULL)");
             }
         } catch (Exception e) { getLogger().severe("Database startup failed: " + e.getMessage()); getServer().getPluginManager().disablePlugin(this); return; }
-        try { features = new FeatureService(this, db, kits); gameplay = new GameplayService(this); } catch (SQLException e) { getLogger().severe("Feature database setup failed: " + e.getMessage()); getServer().getPluginManager().disablePlugin(this); return; }
+        try { features = new FeatureService(this, db, kits); gameplay = new GameplayService(this); antiCheat = new AntiCheatService(this); } catch (SQLException e) { getLogger().severe("Feature database setup failed: " + e.getMessage()); getServer().getPluginManager().disablePlugin(this); return; }
         getServer().getPluginManager().registerEvents(this, this);
         getLogger().info(" ");
         getLogger().info("  __   __      _     _           _    ____");
@@ -100,6 +101,7 @@ public final class VoidcatCore extends JavaPlugin implements Listener {
         String c=command.getName().toLowerCase(Locale.ROOT);
         try {
             if (features != null && features.handle(sender, c, a)) return true;
+            if (c.equals("vac") && antiCheat != null) return antiCheat.handle(sender, a);
             switch(c) {
                 case "voidcore" -> {
                     String sub = a.length > 0 ? a[0].toLowerCase(Locale.ROOT) : "help";
