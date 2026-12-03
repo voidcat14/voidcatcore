@@ -28,6 +28,7 @@ public final class VoidcatCore extends JavaPlugin implements Listener {
     private FeatureService features;
     private GameplayService gameplay;
     private AntiCheatService antiCheat;
+    private boolean proxyMode;
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -35,6 +36,7 @@ public final class VoidcatCore extends JavaPlugin implements Listener {
         ranks = YamlConfiguration.loadConfiguration(new File(getDataFolder(), "ranks.yml"));
         messages = YamlConfiguration.loadConfiguration(new File(getDataFolder(), "messages.yml"));
         kits = YamlConfiguration.loadConfiguration(new File(getDataFolder(), "kits.yml"));
+        proxyMode = detectVelocityBackend();
         try {
             Class.forName("com.voidcat.core.libs.sqlite.JDBC");
             db = DriverManager.getConnection("jdbc:sqlite:" + new File(getDataFolder(), "voidcat.db").getAbsolutePath());
@@ -46,7 +48,7 @@ public final class VoidcatCore extends JavaPlugin implements Listener {
                 s.executeUpdate("CREATE TABLE IF NOT EXISTS teleport_requests(target TEXT PRIMARY KEY, requester TEXT NOT NULL, created INTEGER NOT NULL)");
             }
         } catch (Exception e) { getLogger().severe("Database startup failed: " + e.getMessage()); getServer().getPluginManager().disablePlugin(this); return; }
-        try { features = new FeatureService(this, db, kits); gameplay = new GameplayService(this); antiCheat = new AntiCheatService(this); } catch (SQLException e) { getLogger().severe("Feature database setup failed: " + e.getMessage()); getServer().getPluginManager().disablePlugin(this); return; }
+        try { features = new FeatureService(this, db, kits, proxyMode); gameplay = new GameplayService(this); antiCheat = new AntiCheatService(this); } catch (SQLException e) { getLogger().severe("Feature database setup failed: " + e.getMessage()); getServer().getPluginManager().disablePlugin(this); return; }
         getServer().getPluginManager().registerEvents(this, this);
         getLogger().info(" ");
         getLogger().info("  __   __      _     _           _    ____");
@@ -59,10 +61,25 @@ public final class VoidcatCore extends JavaPlugin implements Listener {
         getLogger().info("  Server: " + Bukkit.getName() + " " + Bukkit.getBukkitVersion());
         getLogger().info("  Java: " + System.getProperty("java.version"));
         getLogger().info("  Database: SQLite connected (WAL mode)");
+        getLogger().info("  Proxy mode: " + (proxyMode ? "Velocity backend detected; use /vcmute, /vcunmute, /vcban, /vcunban on the proxy" : "standalone backend moderation"));
         getLogger().info("  Status: ENABLED");
         getLogger().info("  Tip: Use /voidcore help for the command list.");
         getLogger().info(" ");
 
+    }
+    private boolean detectVelocityBackend() {
+        if (!getConfig().getBoolean("proxy.auto-detect", true)) return getConfig().getBoolean("proxy.enabled", false);
+        File paperGlobal = new File("config/paper-global.yml");
+        if (paperGlobal.isFile()) {
+            YamlConfiguration paper = YamlConfiguration.loadConfiguration(paperGlobal);
+            if (paper.getBoolean("proxies.velocity.enabled", false)) return true;
+        }
+        File spigot = new File("spigot.yml");
+        if (spigot.isFile()) {
+            YamlConfiguration legacy = YamlConfiguration.loadConfiguration(spigot);
+            if (legacy.getBoolean("settings.bungeecord", false)) return true;
+        }
+        return getConfig().getBoolean("proxy.enabled", false);
     }
     @Override public void onDisable() { try { if (db != null && !db.isClosed()) db.close(); } catch (SQLException ignored) {} }
     private void saveResourceIfMissing(String name) { File f = new File(getDataFolder(), name); if (!f.exists()) saveResource(name, false); }
