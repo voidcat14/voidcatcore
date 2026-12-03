@@ -5,6 +5,7 @@ api-version: '26.3'
 author: Voidcat
 description: Lightweight modular core for Voidcat SMP
 commands:
+  voidcore: {description: Show VoidcatCore help and information, usage: /voidcore [help|version], aliases: [vc, vcore]}
   spawn: {description: Teleport to spawn}
   setspawn: {description: Set server spawn, permission: voidcat.admin.spawn}
   sethome: {description: Save a home}
