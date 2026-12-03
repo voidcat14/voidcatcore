@@ -13,3 +13,23 @@ settings:
     delay-seconds: 0
   messages:
     prefix: '&8[&bVoidcat&8] &r'
+
+  combat-tag-seconds: 15
+  sleep:
+    required-players: 1
+  spawn-protection:
+    enabled: true
+    radius: 32
+chat:
+  format: "<gray><player></gray><dark_gray>: </dark_gray>"
+  join-message: "<green>+ <player>"
+  leave-message: "<red>- <player>"
+  tab-format: "<gray><player>"
+  tab-header: "<aqua><bold>Voidcat SMP</bold>"
+  tab-footer: "<gray>Have fun!"
+  death-message: "<gray><player> met an unfortunate end."
+kits:
+  starter:
+    items:
+      - "STONE_SWORD 1"
+      - "BREAD 16"
