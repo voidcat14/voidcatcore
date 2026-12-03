@@ -26,6 +26,18 @@ VoidcatCore is the modular Paper/DivineMC plugin for Voidcat SMP. The plugin ver
 - `/vac` administration and staff alerts.
 - Advisory mode only: no automatic punishments. The standalone VoidAntiCheat JAR should not be installed alongside VoidcatCore because both provide the `/vac` command and overlapping checks.
 
+## Velocity proxy companion
+
+This repository also contains a separate Velocity plugin in `proxy/` called **VoidcatProxy**. Install it on the Velocity proxy, and keep VoidcatCore on each Paper backend.
+
+- Proxy commands: `/vcmute <online-player> <10m|2h|1d|perm> <reason>`, `/vcunmute <online-player>`, `/vcban <online-player> [reason]`, and `/vcunban <online-player|uuid>`.
+- The proxy enforces mutes during network chat and bans during login, independent of the backend server.
+- VoidcatCore detects `proxies.velocity.enabled: true` in Paper's `config/paper-global.yml` (or legacy BungeeCord forwarding) and directs moderation commands to the proxy version.
+- Proxy punishments are stored in the Velocity proxy's `plugins/voidcatproxy/moderation.db`; back up that file.
+- Players must be online when a new mute/ban is created so the proxy can resolve their UUID. The proxy and backend plugins are separate JARs.
+
+See [proxy/README.md](proxy/README.md) for setup details.
+
 ## Still planned / needs further engineering
 
 - Claims and container/block logging with rollback, or integrations that use CoreProtect rather than duplicating its database.
