@@ -83,6 +83,32 @@ public final class VoidcatCore extends JavaPlugin implements Listener {
         String c=command.getName().toLowerCase(Locale.ROOT);
         try {
             switch(c) {
+                case "voidcore" -> {
+                    String sub = a.length > 0 ? a[0].toLowerCase(Locale.ROOT) : "help";
+                    if (sub.equals("help") || sub.equals("commands")) {
+                        sender.sendMessage(color("&8&m----------&r &b&lVoidcatCore &7Commands &8&m----------"));
+                        sender.sendMessage(color("&e/voidcore &7- Show this help page."));
+                        sender.sendMessage(color("&e/spawn &7- Teleport yourself to the server spawn. &8(Player)"));
+                        sender.sendMessage(color("&e/setspawn &7- Set the server spawn at your location. &8(Admin, player only)"));
+                        sender.sendMessage(color("&e/sethome [name] &7- Save your current location as a home. &8(Player)"));
+                        sender.sendMessage(color("&e/home [name] &7- Teleport to one of your saved homes. &8(Player)"));
+                        sender.sendMessage(color("&e/delhome [name] &7- Delete one of your saved homes. &8(Player)"));
+                        sender.sendMessage(color("&e/setwarp <name> &7- Create or update a warp at your location. &8(Admin, player only)"));
+                        sender.sendMessage(color("&e/warp <name> &7- Teleport yourself to a warp. &8(Player)"));
+                        sender.sendMessage(color("&e/delwarp <name> &7- Delete a warp. &8(Admin; console or player)"));
+                        sender.sendMessage(color("&e/tpa <player> &7- Ask a player to teleport to them. &8(Player)"));
+                        sender.sendMessage(color("&e/tpaccept &7- Accept a pending teleport request. &8(Player)"));
+                        sender.sendMessage(color("&e/rank &7- View your saved Voidcat rank. &8(Player)"));
+                        sender.sendMessage(color("&e/rank set <player> <rank> &7- Assign a configured rank. &8(Admin; console or player)"));
+                        sender.sendMessage(color("&7Console: enter commands without a leading slash. Player-location commands must be run in-game."));
+                        sender.sendMessage(color("&8&m-----------------------------------------------"));
+                    } else if (sub.equals("version")) {
+                        sender.sendMessage(color("&bVoidcatCore &7version &f" + getDescription().getVersion()));
+                    } else {
+                        sender.sendMessage(color("&cUnknown subcommand. Use /voidcore help."));
+                    }
+                    return true;
+                }
                 case "setspawn" -> { if(!sender.hasPermission("voidcat.admin.spawn")){msg(sender,"no-permission");return true;} if(playerOnly(sender))return true; getConfig().set("spawn", ((Player)sender).getLocation()); saveConfig(); sender.sendMessage(color("&aSpawn set.")); return true; }
                 case "spawn" -> { if(playerOnly(sender))return true; Location l=(Location)getConfig().get("spawn"); if(l==null){sender.sendMessage(color("&cSpawn is not set."));return true;} ((Player)sender).teleport(l); return true; }
                 case "sethome" -> { if(playerOnly(sender))return true; Player p=(Player)sender; String n=a.length>0?a[0]:"home"; int count; try(PreparedStatement q=db.prepareStatement("SELECT COUNT(*) FROM homes WHERE uuid=?")){q.setString(1,p.getUniqueId().toString());try(ResultSet r=q.executeQuery()){r.next();count=r.getInt(1);}} if(count>=homeLimit(p) && getLocation("SELECT world,x,y,z,yaw,pitch FROM homes WHERE uuid=? AND name=?","",n,p.getUniqueId())==null){p.sendMessage(color("&cYou have reached your home limit."));return true;} saveLocation("INSERT INTO homes(uuid,name,world,x,y,z,yaw,pitch) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(uuid,name) DO UPDATE SET world=excluded.world,x=excluded.x,y=excluded.y,z=excluded.z,yaw=excluded.yaw,pitch=excluded.pitch","",n,p.getLocation(),p.getUniqueId()); p.sendMessage(color("&aHome saved: &f"+n));return true; }
