@@ -10,7 +10,7 @@ settings:
   teleport:
     request-expiry-seconds: 60
     cancel-on-move: true
-    delay-seconds: 0
+    delay-seconds: 5
   messages:
     prefix: '&8[&bVoidcat&8] &r'
 
