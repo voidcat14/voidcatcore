@@ -51,7 +51,7 @@ final class FeatureService implements Listener {
                     long have=balance(p.getUniqueId());
                     if(have<cents){db.rollback();s.sendMessage("Insufficient funds.");return true;}
                     setBalance(p.getUniqueId(),have-cents); setBalance(target.getUniqueId(),Math.addExact(balance(target.getUniqueId()),cents)); db.commit();
-                } catch(Exception ex){db.rollback();throw ex;} finally{db.setAutoCommit(true);}
+                } catch(SQLException | RuntimeException ex){db.rollback();throw ex;} finally{db.setAutoCommit(true);}
                 p.sendMessage("Paid $"+money(cents)+" to "+target.getName()+"."); target.sendMessage("Received $"+money(cents)+" from "+p.getName()+"."); return true;
             }
             case "eco" -> {
