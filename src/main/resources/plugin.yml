@@ -5,19 +5,42 @@ api-version: '26.3'
 author: Voidcat
 description: Lightweight modular core for Voidcat SMP
 commands:
-  voidcore: {description: Show VoidcatCore help and information, usage: /voidcore [help|version], aliases: [vc, vcore]}
-  spawn: {description: Teleport to spawn}
-  setspawn: {description: Set server spawn, permission: voidcat.admin.spawn}
-  sethome: {description: Save a home}
-  home: {description: Teleport home}
-  delhome: {description: Delete a home}
-  setwarp: {description: Create a warp, permission: voidcat.admin.warp}
-  warp: {description: Teleport to a warp}
-  delwarp: {description: Delete a warp, permission: voidcat.admin.warp}
-  tpa: {description: Request teleport to a player}
-  tpaccept: {description: Accept a teleport request}
-  rank: {description: View or assign ranks, permission: voidcat.admin.rank}
+  voidcore:
+    description: Show VoidcatCore help and information
+    usage: "/voidcore [help|version]"
+    aliases:
+      - vc
+      - vcore
+  spawn:
+    description: Teleport to spawn
+  setspawn:
+    description: Set server spawn
+    permission: voidcat.admin.spawn
+  sethome:
+    description: Save a home
+  home:
+    description: Teleport home
+  delhome:
+    description: Delete a home
+  setwarp:
+    description: Create a warp
+    permission: voidcat.admin.warp
+  warp:
+    description: Teleport to a warp
+  delwarp:
+    description: Delete a warp
+    permission: voidcat.admin.warp
+  tpa:
+    description: Request teleport to a player
+  tpaccept:
+    description: Accept a teleport request
+  rank:
+    description: View or assign ranks
+    permission: voidcat.admin.rank
 permissions:
-  voidcat.admin.spawn: {default: op}
-  voidcat.admin.warp: {default: op}
-  voidcat.admin.rank: {default: op}
+  voidcat.admin.spawn:
+    default: op
+  voidcat.admin.warp:
+    default: op
+  voidcat.admin.rank:
+    default: op
