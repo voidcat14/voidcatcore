@@ -33,3 +33,23 @@ kits:
     items:
       - "STONE_SWORD 1"
       - "BREAD 16"
+
+anticheat:
+  settings:
+    alerts: true
+    verbose: false
+    max-violations-before-alert: 3
+    auto-punish: false
+  checks:
+    movement:
+      enabled: true
+      max-horizontal-speed: 1.25
+      max-vertical-speed: 1.65
+    combat:
+      enabled: true
+      max-reach: 4.2
+    autoclicker:
+      enabled: true
+      minimum-cps: 22
+    scaffold:
+      enabled: false
