@@ -1,5 +1,5 @@
-name: VoidcatCore
-version: 0.1.0
+name: "VoidcatCore v${project.version}"
+version: "${project.version}"
 main: com.voidcat.core.VoidcatCore
 api-version: '26.3'
 author: Voidcat
