@@ -1,0 +1,7 @@
+{
+  "id": "voidcatproxy",
+  "name": "VoidcatProxy",
+  "version": "0.1.0",
+  "authors": ["Voidcat"],
+  "description": "Network-wide moderation companion for VoidcatCore"
+}
