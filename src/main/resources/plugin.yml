@@ -37,6 +37,30 @@ commands:
   rank:
     description: View or assign ranks
     permission: voidcat.admin.rank
+  balance:
+    description: View your balance
+  pay:
+    description: Pay another player
+  eco:
+    description: Manage player balances
+    permission: voidcat.admin.economy
+  kit:
+    description: Claim a configured kit
+  mute:
+    description: Mute a player
+    permission: voidcat.admin.moderation
+  unmute:
+    description: Unmute a player
+    permission: voidcat.admin.moderation
+  kick:
+    description: Kick a player
+    permission: voidcat.admin.moderation
+  ban:
+    description: Ban a player
+    permission: voidcat.admin.moderation
+  unban:
+    description: Unban a player
+    permission: voidcat.admin.moderation
 permissions:
   voidcat.admin.spawn:
     default: op
@@ -44,3 +68,9 @@ permissions:
     default: op
   voidcat.admin.rank:
     default: op
+  voidcat.admin.economy:
+    default: op
+  voidcat.admin.moderation:
+    default: op
+  voidcat.kit.starter:
+    default: true
