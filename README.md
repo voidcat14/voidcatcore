@@ -1,5 +1,13 @@
 # VoidcatCore
 
+## A note about AI assistance and kindness
+
+Some or much of the code in this project was created with AI assistance. I am still learning programming and do not know every language or tool used here yet. Using AI is part of how I am learning and building these projects.
+
+Please be respectful. Do not mock, harass, or send hate because I use AI or because I am still learning. Helpful feedback, bug reports, code reviews, and respectful contributions are welcome. I appreciate people helping me improve.
+
+AI-generated code can contain mistakes, so it should be reviewed and tested. I am learning from the process and improving the project as I go.
+
 VoidcatCore is the modular Paper/DivineMC plugin for Voidcat SMP. The plugin version is managed in `pom.xml`; the build workflow produces a versioned JAR and GitHub release.
 
 ## Implemented modules
